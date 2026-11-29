@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+/* ---------- Tokens ---------- */
+:root,
+:root[data-theme="light"] {
+    --bg-primary: #f3f5f8;
+    --bg-card: #ffffff;
+    --bg-hover: #eef1f6;
+    --text-primary: #141b2b;
+    --text-secondary: #5a6478;
+    --border: #dfe4ec;
+    --accent: #1d4ed8;
+    --accent-soft: #e8eefc;
+    --nav-bg: #101827;
+    --nav-text: #a9b3c6;
+    --nav-text-active: #ffffff;
+    --nav-active-bg: #1d2a44;
+    --nav-border: #1c2638;
+}
+
+:root[data-theme="dark"] {
+    --bg-primary: #0d1320;
+    --bg-card: #151d2e;
+    --bg-hover: #1c263a;
+    --text-primary: #eef1f7;
+    --text-secondary: #94a0b6;
+    --border: #263147;
+    --accent: #6b8cff;
+    --accent-soft: #1c2745;
+    --nav-bg: #0a101c;
+    --nav-text: #94a0b6;
+    --nav-text-active: #ffffff;
+    --nav-active-bg: #182440;
+    --nav-border: #18213a;
+}
+
+body {
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Sidebar (always dark navy) ---------- */
+#root .eh-sidebar {
+    background: var(--nav-bg);
+    border-right: 1px solid var(--nav-border);
+}
+#root .eh-brand {
+    border-bottom: 1px solid var(--nav-border);
+}
+#root .eh-brand-icon {
+    background: var(--accent);
+    border-radius: 8px;
+}
+#root .eh-brand-text {
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+#root .eh-nav-label {
+    color: #6b7690;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: none;
+}
+#root .eh-nav-item {
+    color: var(--nav-text);
+    border-radius: 6px;
+    min-height: 40px;
+    font-weight: 500;
+}
+#root .eh-nav-item:hover {
+    background: var(--nav-active-bg);
+    color: var(--nav-text-active);
+}
+#root .eh-nav-item.active {
+    background: var(--nav-active-bg);
+    color: var(--nav-text-active);
+    border-color: transparent;
+    box-shadow: inset 3px 0 0 var(--accent);
+    font-weight: 600;
+}
+#root .eh-submenu {
+    border-left: 1px solid var(--nav-border);
+}
+#root .eh-submenu button {
+    color: var(--nav-text);
+}
+#root .eh-submenu button:not(:disabled):hover,
+#root .eh-submenu button.active {
+    background: var(--nav-active-bg);
+    color: #fff;
+}
+#root .eh-sidebar-footer {
+    border-top: 1px solid var(--nav-border);
+}
+#root .eh-user-name {
+    color: #fff;
+}
+#root .eh-user-role {
+    color: var(--nav-text);
+}
+#root .eh-avatar {
+    background: var(--accent);
+    border-radius: 8px;
+}
+#root .eh-collapse-btn {
+    border: 1px solid var(--nav-border);
+    color: var(--nav-text);
+    border-radius: 6px;
+}
+#root .eh-collapse-btn:hover {
+    background: var(--nav-active-bg);
+    color: #fff;
+}
+
+/* ---------- Top bar ---------- */
+#root .eh-topbar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+}
+#root .eh-page-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+#root .eh-icon-button,
+#root .eh-user-trigger {
+    border-radius: 6px;
+}
+#root .eh-user-trigger .eh-avatar {
+    color: #fff;
+}
+#root .eh-status {
+    border-radius: 6px;
+    background: var(--bg-primary);
+}
+
+/* ---------- Page content (scoped to .app-main) ---------- */
+.app-main h1,
+.app-main h2 {
+    color: var(--text-primary);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+.app-main table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    font-size: 0.88rem;
+}
+.app-main th {
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border);
+}
+.app-main td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+}
+.app-main tbody tr:hover {
+    background: var(--bg-hover);
+}
+.app-main input,
+.app-main select,
+.app-main textarea {
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+.app-main input:focus-visible,
+.app-main select:focus-visible,
+.app-main textarea:focus-visible,
+.app-main button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+.app-main button {
+    font-family: inherit;
+    border-radius: 6px;
+}
+
+/* ---------- Dashboard pieces ---------- */
+.pd-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.pd-head h1 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+.pd-head p {
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+.pd-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    margin-bottom: 20px;
+}
+.pd-stat {
+    padding: 16px 20px;
+    border-right: 1px solid var(--border);
+}
+.pd-stat:last-child {
+    border-right: none;
+}
+.pd-stat-label {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+.pd-stat-value {
+    margin-top: 6px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.pd-panel {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    overflow: hidden;
+}
+.pd-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+.pd-panel-head h2 {
+    margin: 0;
+    font-size: 0.98rem;
+}
+.pd-search {
+    width: 260px;
+    max-width: 100%;
+    padding: 8px 10px;
+    font-size: 0.86rem;
+}
+.pd-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+.pd-empty,
+.pd-error {
+    padding: 32px 16px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+.pd-error {
+    color: #b42318;
+}
+
+@media (max-width: 900px) {
+    .pd-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pd-stat:nth-child(2) {
+        border-right: none;
+    }
+    .pd-stat:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--border);
+    }
+}
